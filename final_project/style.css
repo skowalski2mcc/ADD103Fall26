@@ -1,10 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Inter:wght@400;500;700&display=swap');
+
 /* Color Palette from IdleReach, as well as the Teal from my personal color palette. */
-
-/* Planned Google Fonts:
-  - IM Fell English (headings)
-  - Inter (body text)
-  Fonts will be added when building the HTML pages. */
-
 :root {
   /* Colors */
   --color-primary: #1aa3a3;
@@ -13,6 +9,21 @@
   --color-background: #0f1722;
   --color-surface: #f4e8d0;
   --color-text: #f5f5f5;
+  --color-white: #fff;
+  --color-light-text: #1b2630;
+  --color-link: #7be0e0;
+  --color-light-link: #075b61;
+  --color-light-link-hover: #06464b;
+  --color-focus: var(--color-accent);
+  --color-card: #263747;
+  --color-border: #728393;
+  --color-light-border: #75818b;
+  --color-muted: #b8d5df;
+  --color-light-muted: #435565;
+  --color-progress-track: #65717d;
+
+  --font-heading: 'IM Fell English', Georgia, serif;
+  --font-body: 'Inter', Arial, sans-serif;
 }
 
 /* Main layout */
@@ -27,22 +38,58 @@ body {
   flex-direction: column;
   background: var(--color-background);
   color: var(--color-text);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.65;
 }
 
+h1, h2, h3, h4, h5, h6,
+.site-brand {
+  font-family: var(--font-heading);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 400;
+}
+
 a {
-  color: #7be0e0;
+  color: var(--color-link);
 }
 
 a:hover,
 a:focus {
-  color: #fff2b5;
+  color: var(--color-accent);
 }
 
-.site-header,
+a:focus-visible,
+button:focus-visible,
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Bootstrap overrides */
+.btn-primary {
+  --bs-btn-color: var(--color-background);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-light-link);
+  --bs-btn-hover-color: var(--color-background);
+  --bs-btn-hover-bg: var(--color-accent);
+  --bs-btn-hover-border-color: var(--color-light-text);
+  --bs-btn-active-color: var(--color-background);
+  --bs-btn-active-bg: var(--color-link);
+  --bs-btn-active-border-color: var(--color-light-link);
+  --bs-btn-focus-box-shadow: none;
+}
+
+.site-header.navbar,
 .site-footer {
+  --color-focus: var(--color-accent);
   background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.site-header.navbar {
+  padding: 0;
 }
 
 .header-inner,
@@ -54,6 +101,7 @@ a:focus {
 
 .header-inner {
   display: flex;
+  width: 100%;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
@@ -63,7 +111,7 @@ a:focus {
 .site-brand {
   font-weight: 700;
   font-size: 1.2rem;
-  color: #fff;
+  color: var(--color-white);
   text-decoration: none;
 }
 
@@ -88,12 +136,13 @@ a:focus {
 .nav-list a {
   display: block;
   padding: .25rem;
-  color: #fff;
+  color: var(--color-white);
   text-decoration: none;
 }
 
 .nav-list a:hover,
 .nav-list a:focus {
+  color: var(--color-accent);
   text-decoration: underline;
 }
 
@@ -102,7 +151,7 @@ a:focus {
   border-radius: .4rem;
   padding: .4rem .75rem;
   background: transparent;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .page-container {
@@ -150,21 +199,21 @@ a:focus {
   flex-direction: column;
   gap: .35rem;
   padding: 1rem;
-  border: 1px solid #728393;
+  border: 1px solid var(--color-border);
   border-radius: .5rem;
-  background: #263747;
+  background: var(--color-card);
   text-decoration: none;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .lesson-card:hover,
 .lesson-card:focus {
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-white);
 }
 
 .lesson-number {
-  color: #b8d5df;
+  color: var(--color-muted);
   font-size: .9rem;
 }
 
@@ -177,7 +226,7 @@ a:focus {
 }
 
 .progress {
-  background: #65717d;
+  background: var(--color-progress-track);
   height: 1.25rem;
 }
 
@@ -190,7 +239,7 @@ a:focus {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
-  border-top: 1px solid #718091;
+  border-top: 1px solid var(--color-border);
   padding-top: 1rem;
   margin-top: 2rem;
 }
@@ -225,31 +274,33 @@ a:focus {
 
 /* Light mode */
 body.light-mode {
+  --color-focus: var(--color-light-link);
   background: var(--color-surface);
-  color: #1b2630;
+  color: var(--color-light-text);
 }
 
-body.light-mode a {
-  color: #075b61;
+body.light-mode .lesson-navigation a {
+  color: var(--color-light-link);
 }
 
-body.light-mode .site-header a,
-body.light-mode .site-footer a {
-  color: #fff;
+body.light-mode .lesson-navigation a:hover,
+body.light-mode .lesson-navigation a:focus {
+  color: var(--color-light-link-hover);
 }
 
 body.light-mode .lesson-card {
-  background: #fff;
-  color: #1b2630;
-  border-color: #75818b;
+  background: var(--color-white);
+  color: var(--color-light-text);
+  border-color: var(--color-light-border);
 }
 
-body.light-mode .lesson-card:hover {
-  color: #1b2630;
+body.light-mode .lesson-card:hover,
+body.light-mode .lesson-card:focus {
+  border-color: var(--color-light-link);
 }
 
 body.light-mode .lesson-number {
-  color: #435565;
+  color: var(--color-light-muted);
 }
 
 /* Smaller screens */
